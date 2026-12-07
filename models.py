@@ -13,25 +13,27 @@ class Base(DeclarativeBase):
 class User(Base):
     __tablename__ = "Users"
     id: Mapped[int] = mapped_column(Integer,primary_key=True)
-    Name: Mapped[str]=mapped_column(String)
-    Phone_Number:Mapped[str]=mapped_column(String)
-    Status:Mapped[str]=mapped_column(String)
+    name: Mapped[str]=mapped_column(String)
+    phone:Mapped[str]=mapped_column(String)
+    status:Mapped[str]=mapped_column(String)
 
 
 class Student(Base):
     __tablename__="Students"
     id:Mapped[int]=mapped_column(Integer,primary_key=True)
-    Name:Mapped[int]=mapped_column(Integer)
-    Phone:Mapped[str]=mapped_column(String)
+    user_id:Mapped[int]=mapped_column(ForeignKey('Users.id'))
+    name:Mapped[int]=mapped_column(Integer)
+    phone:Mapped[str]=mapped_column(String)
     # subjects:Mapped[list]=mapped_column(List)
-    group:Mapped[str]=mapped_column(String,)
-    isAccess:Mapped[bool]=mapped_column(Boolean)
+    group:Mapped[str]=mapped_column(String)
+    status:Mapped[bool]=mapped_column(String)
 
 
 class Staff(Base):
     __tablename__="Staff"
     id:Mapped[int]=mapped_column(Integer,primary_key=True)
     name:Mapped[str]=mapped_column(String)
+    user_id:Mapped[int]=mapped_column(ForeignKey('Users.id'))
     phone_number :Mapped[str]=mapped_column(String)
     status:Mapped[str]=mapped_column(String)
 
