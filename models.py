@@ -21,9 +21,9 @@ class User(Base):
 class Student(Base):
     __tablename__="Students"
     id:Mapped[int]=mapped_column(Integer,primary_key=True)
-    Name:Mapped[int]=mapped_column(int)
+    Name:Mapped[int]=mapped_column(Integer)
     Phone:Mapped[str]=mapped_column(String)
-    subjects:Mapped[list]=mapped_column(list)
+    # subjects:Mapped[list]=mapped_column(List)
     group:Mapped[str]=mapped_column(String,)
     isAccess:Mapped[bool]=mapped_column(Boolean)
 
